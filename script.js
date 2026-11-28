@@ -1,4 +1,266 @@
 document.addEventListener("DOMContentLoaded", () => {
+  const particleHeading = document.querySelector(".particle-heading");
+  const particleCanvas = particleHeading?.querySelector(".particle-heading__canvas");
+  const particleText = particleHeading?.querySelector(".particle-heading__text");
+
+  if (particleHeading && particleCanvas && particleText) {
+    const context = particleCanvas.getContext("2d");
+    const sampleCanvas = document.createElement("canvas");
+    const sampleContext = sampleCanvas.getContext("2d", { willReadFrequently: true });
+
+    if (context && sampleContext) {
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      const particles = [];
+      const debris = [];
+      const pointer = { x: 0, y: 0, active: false };
+      let frame = 0;
+      let previousTime = 0;
+      let disposed = false;
+      let settled = false;
+      let glitchTick = 0;
+      const pixelRatio = () => Math.min(window.devicePixelRatio || 1, 2);
+
+      const draw = (elapsed = 16) => {
+        const ratio = pixelRatio();
+        const bounds = particleCanvas.getBoundingClientRect();
+        const width = bounds.width;
+        const height = bounds.height;
+        if (!width || !height) return;
+
+        if (
+          particleCanvas.width !== Math.round(width * ratio) ||
+          particleCanvas.height !== Math.round(height * ratio)
+        ) {
+          particleCanvas.width = Math.round(width * ratio);
+          particleCanvas.height = Math.round(height * ratio);
+        }
+
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        context.clearRect(0, 0, width, height);
+        const step = Math.min(Math.max(elapsed / 16.67, 0.5), 2);
+        const radius = Math.max(54, Math.min(104, width * 0.14));
+        let isMoving = false;
+
+        particles.forEach((particle) => {
+          const dx = particle.x - pointer.x;
+          const dy = particle.y - pointer.y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const influence =
+            pointer.active && distance < radius ? 1 - distance / radius : 0;
+
+          if (influence > 0) {
+            const safeDistance = Math.max(distance, 0.001);
+            const force = influence * 1.15 * step;
+            particle.vx += (dx / safeDistance) * force;
+            particle.vy += (dy / safeDistance) * force;
+          }
+
+          particle.vx += (particle.targetX - particle.x) * 0.075 * step;
+          particle.vy += (particle.targetY - particle.y) * 0.075 * step;
+          const friction = Math.pow(pointer.active ? 0.88 : 0.79, step);
+          particle.vx *= friction;
+          particle.vy *= friction;
+          particle.x += particle.vx * step;
+          particle.y += particle.vy * step;
+
+          if (
+            Math.abs(particle.targetX - particle.x) > 0.3 ||
+            Math.abs(particle.targetY - particle.y) > 0.3 ||
+            Math.abs(particle.vx) > 0.08 ||
+            Math.abs(particle.vy) > 0.08
+          ) {
+            isMoving = true;
+          }
+
+          const cyan = influence > 0.08;
+          context.fillStyle = cyan
+            ? `rgba(92, 238, 231, ${0.72 + influence * 0.28})`
+            : "rgba(248, 249, 246, 0.94)";
+          context.fillRect(
+            particle.x,
+            particle.y,
+            particle.size,
+            particle.size
+          );
+        });
+
+        if (pointer.active && particles.length) {
+          const source = particles[(glitchTick * 17) % particles.length];
+          if (Math.random() < 0.12 && debris.length < 18) {
+            debris.push({
+              x: source.x,
+              y: source.y,
+              vx: (Math.random() - 0.5) * 2.8,
+              vy: (Math.random() - 0.5) * 2.8,
+              life: 1,
+              size: 1 + Math.random() * 1.2,
+            });
+          }
+
+          if (glitchTick % 5 === 0) {
+            context.fillStyle = "rgba(75, 226, 225, 0.38)";
+            context.fillRect(
+              pointer.x - 12 + Math.random() * 24,
+              pointer.y - 7 + Math.random() * 14,
+              4 + Math.random() * 14,
+              1
+            );
+          }
+          glitchTick += 1;
+        }
+
+        for (let index = debris.length - 1; index >= 0; index -= 1) {
+          const spark = debris[index];
+          spark.x += spark.vx * step;
+          spark.y += spark.vy * step;
+          spark.vx *= 0.97;
+          spark.vy *= 0.97;
+          spark.life -= 0.025 * step;
+          context.fillStyle = `rgba(93, 235, 230, ${Math.max(spark.life, 0)})`;
+          context.fillRect(spark.x, spark.y, spark.size, spark.size);
+          if (spark.life <= 0) debris.splice(index, 1);
+        }
+
+        settled = !isMoving && debris.length === 0;
+        if (!settled || pointer.active) {
+          frame = window.requestAnimationFrame(animate);
+        }
+      };
+
+      const animate = (time) => {
+        if (disposed) return;
+        const elapsed = previousTime ? Math.min(time - previousTime, 32) : 16;
+        previousTime = time;
+        frame = 0;
+        draw(elapsed);
+      };
+
+      const rebuildParticles = () => {
+        if (disposed) return;
+        const bounds = particleCanvas.getBoundingClientRect();
+        const width = bounds.width;
+        const height = bounds.height;
+        if (!width || !height) return;
+
+        const ratio = pixelRatio();
+        particleCanvas.width = Math.round(width * ratio);
+        particleCanvas.height = Math.round(height * ratio);
+        context.setTransform(ratio, 0, 0, ratio, 0, 0);
+        context.clearRect(0, 0, width, height);
+
+        const style = window.getComputedStyle(particleHeading);
+        const fontSize = parseFloat(style.fontSize) || 32;
+        const fontFamily = style.fontFamily || "sans-serif";
+        sampleCanvas.width = Math.ceil(width);
+        sampleCanvas.height = Math.ceil(height);
+        sampleContext.clearRect(0, 0, width, height);
+        sampleContext.font = `${style.fontWeight} ${fontSize}px ${fontFamily}`;
+        sampleContext.textAlign = style.textAlign === "center" ? "center" : "left";
+        sampleContext.textBaseline = "middle";
+        const textWidth = sampleContext.measureText(particleText.textContent.trim()).width;
+        const textX =
+          sampleContext.textAlign === "center"
+            ? width / 2
+            : Math.max(0, (width - textWidth) / 2);
+        sampleContext.fillStyle = "#fff";
+        sampleContext.fillText(
+          particleText.textContent.trim(),
+          textX,
+          height / 2,
+          width
+        );
+
+        const image = sampleContext.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height);
+        const gap = Math.max(3, Math.round(fontSize / 15));
+        const nextParticles = [];
+        for (let y = 0; y < sampleCanvas.height; y += gap) {
+          for (let x = 0; x < sampleCanvas.width; x += gap) {
+            if (image.data[(y * sampleCanvas.width + x) * 4 + 3] < 120) continue;
+
+            const offsetX = reducedMotion ? 0 : (Math.random() - 0.5) * 96;
+            const offsetY = reducedMotion ? 0 : (Math.random() - 0.5) * 72;
+            nextParticles.push({
+              x: x + offsetX,
+              y: y + offsetY,
+              targetX: x,
+              targetY: y,
+              vx: 0,
+              vy: 0,
+              size: Math.max(1.7, gap * 0.66),
+            });
+          }
+        }
+
+        if (!nextParticles.length) return;
+        particles.splice(0, particles.length, ...nextParticles);
+        debris.length = 0;
+        particleHeading.classList.add("particle-ready");
+        settled = false;
+
+        if (reducedMotion) {
+          draw();
+        } else if (!frame) {
+          previousTime = 0;
+          frame = window.requestAnimationFrame(animate);
+        }
+      };
+
+      const updatePointer = (event) => {
+        if (event.pointerType === "touch" && event.type === "pointermove") return;
+        const bounds = particleCanvas.getBoundingClientRect();
+        pointer.x = event.clientX - bounds.left;
+        pointer.y = event.clientY - bounds.top;
+        pointer.active = true;
+        if (!frame && !reducedMotion) {
+          previousTime = 0;
+          frame = window.requestAnimationFrame(animate);
+        }
+      };
+      const releasePointer = () => {
+        pointer.active = false;
+        if (!frame && !reducedMotion && !settled) {
+          previousTime = 0;
+          frame = window.requestAnimationFrame(animate);
+        }
+      };
+
+      if (!reducedMotion) {
+        particleText.addEventListener("pointerenter", updatePointer);
+        particleText.addEventListener("pointermove", updatePointer);
+        particleText.addEventListener("pointerleave", releasePointer);
+        particleText.addEventListener("pointerdown", updatePointer);
+        particleText.addEventListener("pointerup", releasePointer);
+      }
+
+      const resizeObserver =
+        "ResizeObserver" in window
+          ? new ResizeObserver(rebuildParticles)
+          : null;
+      resizeObserver?.observe(particleHeading);
+      if (!resizeObserver) window.addEventListener("resize", rebuildParticles);
+
+      rebuildParticles();
+      document.fonts?.ready.then(rebuildParticles);
+      window.addEventListener(
+        "pagehide",
+        () => {
+          disposed = true;
+          if (frame) window.cancelAnimationFrame(frame);
+          resizeObserver?.disconnect();
+          window.removeEventListener("resize", rebuildParticles);
+          particleText.removeEventListener("pointerenter", updatePointer);
+          particleText.removeEventListener("pointermove", updatePointer);
+          particleText.removeEventListener("pointerleave", releasePointer);
+          particleText.removeEventListener("pointerdown", updatePointer);
+          particleText.removeEventListener("pointerup", releasePointer);
+        },
+        { once: true }
+      );
+    }
+  }
+
   const cursorMedia = window.matchMedia(
     "(hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference)"
   );
