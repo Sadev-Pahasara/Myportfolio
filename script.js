@@ -173,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         const image = sampleContext.getImageData(0, 0, sampleCanvas.width, sampleCanvas.height);
-        const gap = Math.max(3, Math.round(fontSize / 15));
+        const gap = Math.max(1, Math.round(fontSize / 32));
         const nextParticles = [];
         for (let y = 0; y < sampleCanvas.height; y += gap) {
           for (let x = 0; x < sampleCanvas.width; x += gap) {
@@ -188,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
               targetY: y,
               vx: 0,
               vy: 0,
-              size: Math.max(1.7, gap * 0.66),
+              size: Math.max(0.75, gap * 0.52),
             });
           }
         }
