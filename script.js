@@ -978,6 +978,51 @@ if (typeof Lenis !== "undefined") {
     console.error("Lenis did not load; using native scrolling.");
 }
 
+const initializeScrollAnimations = () => {
+    const gsap = window.gsap;
+    const ScrollTrigger = window.ScrollTrigger;
+
+    if (!gsap || !ScrollTrigger) {
+        return;
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+    lenisInstance?.on("scroll", ScrollTrigger.update);
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        gsap.utils.toArray(".editorial-media img").forEach((image) => {
+            const media = image.closest(".editorial-media");
+
+            if (!media) {
+                return;
+            }
+
+            media.classList.add("is-parallax");
+
+            gsap.fromTo(
+                image,
+                { yPercent: -6 },
+                {
+                    yPercent: 6,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: media,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: true,
+                    },
+                }
+            );
+        });
+    }
+
+    window.addEventListener("load", () => ScrollTrigger.refresh(), {
+        once: true,
+    });
+};
+
+initializeScrollAnimations();
+
 
 /* ================= DISABLE IMAGE DRAGGING ================= */
 

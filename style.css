@@ -494,12 +494,12 @@ html.boot-pending body {
     object-fit: cover;
     object-position: center;
 
-    transition: transform 0.7s cubic-bezier(.2, .7, .2, 1);
+    transition: scale 0.7s cubic-bezier(.2, .7, .2, 1);
 }
 
 .editorial-project:hover .editorial-media video,
 .editorial-project:hover .editorial-media img {
-    transform: scale(1.045);
+    scale: 1.045;
 }
 
 /* SMALL NUMBER ON PREVIEW */
@@ -842,12 +842,12 @@ html.boot-pending body {
     object-fit: cover;
     object-position: center;
 
-    transition: transform 0.7s cubic-bezier(.2, .7, .2, 1);
+    transition: scale 0.7s cubic-bezier(.2, .7, .2, 1);
 }
 
 .editorial-project:hover .editorial-media video,
 .editorial-project:hover .editorial-media img {
-    transform: scale(1.045);
+    scale: 1.045;
 }
 
 /* SMALL NUMBER ON PREVIEW */
@@ -4395,6 +4395,15 @@ html.boot-pending .loading-page,
 .editorial-media {
   width: 90%;
   align-self: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-media.is-parallax img {
+    position: absolute;
+    top: -10%;
+    left: 0;
+    height: 120%;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) and (min-width: 768px) and (prefers-reduced-motion: no-preference) {
