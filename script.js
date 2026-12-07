@@ -1016,6 +1016,41 @@ const initializeScrollAnimations = () => {
         });
     }
 
+    const hero = document.querySelector(".sec1");
+
+    if (hero) {
+        gsap.matchMedia().add(
+            {
+                motion: "(prefers-reduced-motion: no-preference)",
+                heroUsesMe3: [
+                    "(min-width: 701px) and (max-width: 900px)",
+                    "(min-width: 1101px)",
+                    "(min-width: 901px) and (max-width: 1100px) and (orientation: landscape)",
+                ].join(", "),
+            },
+            ({ conditions }) => {
+                if (!conditions.motion || !conditions.heroUsesMe3) {
+                    return;
+                }
+
+                return gsap.fromTo(
+                    hero,
+                    { "--hero-parallax-y": "0%" },
+                    {
+                        "--hero-parallax-y": "8%",
+                        ease: "none",
+                        scrollTrigger: {
+                            trigger: hero,
+                            start: "top bottom",
+                            end: "bottom top",
+                            scrub: 0.8,
+                        },
+                    }
+                );
+            }
+        );
+    }
+
     window.addEventListener("load", () => ScrollTrigger.refresh(), {
         once: true,
     });
