@@ -4067,6 +4067,18 @@ body.menu-open .menu-backdrop {
   text-transform: uppercase;
 }
 
+#logo {
+  -webkit-mask-image: url("src/mask23.jpg");
+  mask-image: url("src/mask23.jpg");
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  mask-mode: luminance;
+}
+
 .nav-link {
   color: #ffffff;
   text-decoration: none;
