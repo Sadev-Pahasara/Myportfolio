@@ -1330,7 +1330,7 @@ html.boot-pending body {
     bottom: 0;
     left: 50%;
     width: 1px;
-    background: rgba(118, 244, 255, 0.12);
+    background: rgba(0, 234, 255, 0.215);
     transform: translateX(-50%);
 }
 
@@ -1342,8 +1342,8 @@ html.boot-pending body {
     height: 0%;
     background: var(--edu-accent);
     box-shadow:
-        0 0 8px rgba(21, 94, 230, 0.8),
-        0 0 22px rgba(79, 138, 249, 0.647);
+        0 0 8px rgb(0, 89, 255),
+        0 0 22px rgb(79, 138, 249);
 }
 
 /* EACH CARD */
