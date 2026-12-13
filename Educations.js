@@ -268,9 +268,6 @@
             section._refreshEducation = refreshEducation;
         }
 
-        /* ----------------------------------
-           INITIAL REFRESH
-        ---------------------------------- */
 
         requestAnimationFrame(() => {
             ScrollTrigger.refresh();
