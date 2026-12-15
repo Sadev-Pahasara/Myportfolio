@@ -45,6 +45,18 @@ body.no-scroll {
   overflow: hidden;
 }
 
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9998;
+  display: block;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
 html.boot-pending,
 html.boot-pending body {
   overflow: hidden;
