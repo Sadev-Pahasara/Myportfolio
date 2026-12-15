@@ -3525,7 +3525,7 @@ body.menu-open .menu-backdrop {
   margin: auto;
   padding: 55px 30px 40px;
   display: grid;
-  grid-template-columns: 1.5fr 0.7fr 0.9fr 1fr 150px;
+  grid-template-columns: 1.5fr 0.7fr 0.9fr 1fr 280px;
   gap: 30px;
   align-items: start;
   z-index: 1;
@@ -3534,16 +3534,52 @@ body.menu-open .menu-backdrop {
 .footerimage {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
+  gap: 10px;
 }
 
-.footerimage img {
+.footerimage > img {
   width: 100%;
   max-width: 150px;
   height: auto;
   display: block;
   margin-top: 10px;
   animation: pop 2s ease-in-out infinite alternate;
+}
+
+.footer-tree {
+  position: relative;
+  width: 120px;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  pointer-events: none;
+  filter:
+    drop-shadow(0 0 8px rgb(255 212 133 / 18%))
+    drop-shadow(0 0 18px rgb(255 188 82 / 10%));
+}
+
+.footer-tree::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgb(255 214 142 / 15%) 0%,
+    rgb(255 190 82 / 7%) 42%,
+    transparent 72%
+  );
+  filter: blur(10px);
+}
+
+.footer-tree img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
 }
 
 @keyframes pop {
@@ -3740,6 +3776,13 @@ body.menu-open .menu-backdrop {
         max-width: 300px;
     }
 
+    .footerimage > img {
+        max-width: 120px;
+    }
+
+    .footer-tree {
+        width: 100px;
+    }
 }
 
 
