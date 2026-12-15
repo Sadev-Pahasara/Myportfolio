@@ -3614,9 +3614,9 @@ body.menu-open .menu-backdrop {
 
 .footer-brand-image-stack {
   position: relative;
-  width: 40%;
+  width: 60%;
   aspect-ratio: 1;
-  margin-top: 10px;
+  margin-top: -50px;
 }
 
 .footer-brand-image-stack img {
