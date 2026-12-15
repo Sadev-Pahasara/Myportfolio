@@ -4473,6 +4473,108 @@ html.boot-pending .loading-page,
     height: 40px;
     border: 1.5px solid #032350;
     border-radius: 50%;
+    overflow: visible;
+  }
+
+  .custom-cursor-lightning,
+  .custom-cursor-arc,
+  .custom-cursor-sparks {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+  }
+
+  .custom-cursor-lightning {
+    z-index: 2;
+    filter:
+      drop-shadow(0 0 2px rgb(112 241 255 / 90%))
+      drop-shadow(0 0 5px rgb(39 174 255 / 55%));
+    transition:
+      opacity 100ms ease,
+      filter 120ms ease;
+  }
+
+  .custom-cursor-lightning svg {
+    width: 12px;
+    height: 16px;
+    overflow: visible;
+  }
+
+  .custom-cursor-lightning path {
+    fill: #79efff;
+  }
+
+  .custom-cursor-arc {
+    inset: 5px;
+    border: 1px solid transparent;
+    border-top-color: rgb(111 234 255 / 75%);
+    border-right-color: rgb(111 234 255 / 24%);
+    border-radius: 50%;
+    opacity: 0;
+  }
+
+  .custom-cursor-sparks {
+    z-index: 3;
+  }
+
+  .custom-cursor-sparks i {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #b9f7ff;
+    box-shadow: 0 0 4px #54dfff;
+    opacity: 0;
+  }
+
+  .custom-cursor-sparks i:nth-child(1) {
+    top: 8px;
+    left: 11px;
+  }
+
+  .custom-cursor-sparks i:nth-child(2) {
+    right: 9px;
+    bottom: 10px;
+  }
+
+  .custom-cursor-sparks i:nth-child(3) {
+    top: 12px;
+    right: 6px;
+  }
+
+  .custom-cursor-ring.is-flickering .custom-cursor-lightning {
+    animation: cursor-lightning-flicker 180ms ease-out;
+  }
+
+  .custom-cursor-ring.is-sparking .custom-cursor-sparks i {
+    animation: cursor-spark 260ms ease-out;
+  }
+
+  .custom-cursor-ring.is-sparking .custom-cursor-sparks i:nth-child(2) {
+    animation-delay: 35ms;
+  }
+
+  .custom-cursor-ring.is-sparking .custom-cursor-sparks i:nth-child(3) {
+    animation-delay: 70ms;
+  }
+
+  .custom-cursor-ring.is-arcing .custom-cursor-arc {
+    animation: cursor-electric-arc 260ms ease-out;
+  }
+
+  .custom-cursor-ring.is-electrical-pulse .custom-cursor-lightning {
+    filter:
+      brightness(1.45)
+      drop-shadow(0 0 3px rgb(156 247 255 / 100%))
+      drop-shadow(0 0 8px rgb(39 174 255 / 75%));
+  }
+
+  .custom-cursor-ring.is-electrical-pulse {
+    box-shadow:
+      0 0 8px rgb(73 211 255 / 35%),
+      inset 0 0 8px rgb(73 211 255 / 16%);
   }
 
   .custom-cursor-ring.is-hovering:not(.is-pressed) {
@@ -4489,6 +4591,53 @@ html.boot-pending .loading-page,
   .custom-cursor-ring.is-pressed {
     width: 33px;
     height: 33px;
+  }
+}
+
+@keyframes cursor-lightning-flicker {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  22% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0.48;
+  }
+  56% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.82;
+  }
+}
+
+@keyframes cursor-spark {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(3px, -4px) scale(0.3);
+  }
+}
+
+@keyframes cursor-electric-arc {
+  0% {
+    opacity: 0;
+    transform: rotate(0deg) scale(0.92);
+  }
+  35% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(155deg) scale(1);
   }
 }
 

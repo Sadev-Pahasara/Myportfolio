@@ -270,6 +270,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const cursorRing = document.createElement("div");
     cursorDot.className = "custom-cursor-dot";
     cursorRing.className = "custom-cursor-ring";
+    cursorRing.innerHTML = `
+      <span class="custom-cursor-lightning" aria-hidden="true">
+        <svg viewBox="0 0 24 32" focusable="false">
+          <path d="M14.6 1.5 3.8 18h7l-1.4 12.5L20.2 12h-7.1l1.5-10.5Z"></path>
+        </svg>
+      </span>
+      <span class="custom-cursor-arc" aria-hidden="true"></span>
+      <span class="custom-cursor-sparks" aria-hidden="true">
+        <i></i><i></i><i></i>
+      </span>
+    `;
     cursorDot.setAttribute("aria-hidden", "true");
     cursorRing.setAttribute("aria-hidden", "true");
     document.body.append(cursorRing, cursorDot);
@@ -281,6 +292,51 @@ document.addEventListener("DOMContentLoaded", () => {
     let lastFrameTime = 0;
     let animationFrame = 0;
     let hasPointerPosition = false;
+    let electricalTimer = 0;
+    let pulseTimer = 0;
+
+    const clearElectricalEffects = () => {
+      window.clearTimeout(electricalTimer);
+      electricalTimer = 0;
+      cursorRing.classList.remove(
+        "is-flickering",
+        "is-sparking",
+        "is-arcing"
+      );
+    };
+
+    const scheduleElectricalEffect = () => {
+      if (electricalTimer || !hasPointerPosition) return;
+
+      electricalTimer = window.setTimeout(() => {
+        electricalTimer = 0;
+        const effectRoll = Math.random();
+        const effectClass =
+          effectRoll < 0.48
+            ? "is-flickering"
+            : effectRoll < 0.78
+              ? "is-sparking"
+              : "is-arcing";
+        const effectDuration =
+          effectClass === "is-flickering" ? 180 : 260;
+
+        cursorRing.classList.add(effectClass);
+        electricalTimer = window.setTimeout(() => {
+          cursorRing.classList.remove(effectClass);
+          electricalTimer = 0;
+          scheduleElectricalEffect();
+        }, effectDuration);
+      }, 1800 + Math.random() * 2800);
+    };
+
+    const pulseElectricalEnergy = () => {
+      window.clearTimeout(pulseTimer);
+      cursorRing.classList.add("is-electrical-pulse");
+      pulseTimer = window.setTimeout(() => {
+        cursorRing.classList.remove("is-electrical-pulse");
+        pulseTimer = 0;
+      }, 230);
+    };
 
     const setInteractiveState = (target) => {
       const isInteractive =
@@ -329,6 +385,7 @@ document.addEventListener("DOMContentLoaded", () => {
       cursorDot.classList.add("is-visible");
       cursorRing.classList.add("is-visible");
       setInteractiveState(event.target);
+      scheduleElectricalEffect();
 
       if (!animationFrame) {
         lastFrameTime = 0;
@@ -339,6 +396,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const hideCursor = () => {
       cursorDot.classList.remove("is-visible", "is-pressed");
       cursorRing.classList.remove("is-visible", "is-hovering", "is-pressed");
+      clearElectricalEffects();
+      window.clearTimeout(pulseTimer);
+      pulseTimer = 0;
+      cursorRing.classList.remove("is-electrical-pulse");
       hasPointerPosition = false;
     };
 
@@ -347,6 +408,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!event.pointerType || event.pointerType === "mouse") {
         cursorDot.classList.add("is-pressed");
         cursorRing.classList.add("is-pressed");
+        pulseElectricalEnergy();
       }
     });
     document.addEventListener("pointerup", () => {
