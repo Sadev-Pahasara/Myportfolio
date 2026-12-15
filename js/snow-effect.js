@@ -3,8 +3,8 @@ const SNOW_CONFIG = {
     ambientSnowfall: true,  // Continuous snowfall
     clickBursts: true,      // Click-triggered snow bursts
 
-    desktopParticles: 75,
-    mobileParticles: 35,
+    desktopParticles: 150,
+    mobileParticles: 50,
 
     physics: {
         enabled: true,
