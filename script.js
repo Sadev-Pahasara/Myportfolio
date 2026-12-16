@@ -703,15 +703,36 @@ document.addEventListener("DOMContentLoaded", () => {
   const menuButton = document.querySelector(".menu-button");
   const menuClose = document.querySelector(".mobile-menu-close");
   const menuBackdrop = document.getElementById("menuBackdrop");
+  const mobileMenu = document.getElementById("mobileMenu");
   const nav = document.querySelector(".nav");
 
   const toggleMenu = (open) => {
     document.body.classList.toggle("menu-open", open);
+    menuButton?.setAttribute("aria-expanded", String(open));
+    menuButton?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    mobileMenu?.setAttribute("aria-hidden", String(!open));
+    if (mobileMenu) {
+      mobileMenu.inert = !open;
+    }
+
+    if (open) {
+      menuClose?.focus();
+    } else {
+      menuButton?.focus();
+    }
   };
 
   menuButton?.addEventListener("click", () => toggleMenu(true));
   menuClose?.addEventListener("click", () => toggleMenu(false));
   menuBackdrop?.addEventListener("click", () => toggleMenu(false));
+  mobileMenu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => toggleMenu(false));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && document.body.classList.contains("menu-open")) {
+      toggleMenu(false);
+    }
+  });
 
   if (window.AOS) {
     AOS.init({
@@ -887,7 +908,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const cover = document.querySelector(".svg-cover");
 
   if (!sec2 || !cover) {
-    console.error("Missing elements");
     return;
   }
 
