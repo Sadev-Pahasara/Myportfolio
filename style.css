@@ -1179,6 +1179,7 @@ html.boot-pending body {
 .sec31 img {
   margin-top: 1.5rem;
   width: 170%;
+  height: auto;
   max-width: 700px;
   margin-left: -90px;
   scale: 1.1;
@@ -4389,6 +4390,7 @@ html.boot-pending .loading-page,
 
   .sec31 img {
     width: min(100%, 700px);
+    height: auto;
     margin-left: 0;
     scale: 1;
   }
