@@ -1176,29 +1176,40 @@ html.boot-pending body {
   font-family: "Archivo Black", sans-serif;
 }
 
+
 .sec31 img {
-  margin-top: 1.5rem;
-  width: 170%;
-  height: auto;
-  max-width: 700px;
-  margin-left: -90px;
-  scale: 1.1;
+    margin-top: 1.5rem;
+    width: 170%;
+    height: auto;
+    max-width: 700px;
+    margin-left: -90px;
 
-  -webkit-mask-image: url("src/mask23.jpg");
-  mask-image: url("src/mask23.jpg");
+    scale: 1.1;
 
-  -webkit-mask-size: cover;
-  mask-size: cover;
+    /* IMAGE MASK */
+    -webkit-mask-image: url("src/mask23.jpg");
+    mask-image: url("src/mask23.jpg");
 
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
+    -webkit-mask-size: cover;
+    mask-size: cover;
 
-  -webkit-mask-position: center;
-  mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
 
-  -webkit-mask-mode: luminance;
-  mask-mode: luminance;
+    -webkit-mask-position: center;
+    mask-position: center;
+
+    -webkit-mask-mode: luminance;
+    mask-mode: luminance;
+    filter: grayscale(55%) contrast(110%);
+    transition: filter 0.8s ease;
 }
+
+/* HOVER EFFECT */
+.sec31 img:hover {
+    filter: grayscale(0%) contrast(105%) brightness(1.08);
+}
+
 
 .sec3 p {
   margin-top: 1rem;
