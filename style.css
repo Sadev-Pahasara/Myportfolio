@@ -1205,11 +1205,9 @@ html.boot-pending body {
     transition: filter 0.8s ease;
 }
 
-/* HOVER EFFECT */
 .sec31 img:hover {
     filter: grayscale(0%) contrast(105%) brightness(1.08);
 }
-
 
 .sec3 p {
   margin-top: 1rem;
@@ -1219,11 +1217,6 @@ html.boot-pending body {
   font-size: 1.25rem;
   width: 80%;
 }
-
-
-/* =========================================
-   EDUCATION — PREMIUM TIMELINE
-========================================= */
 
 .education-section {
 
@@ -1352,8 +1345,6 @@ html.boot-pending body {
     line-height: 1.9;
 }
 
-/* TIMELINE */
-
 .education-timeline {
     position: relative;
     display: flex;
@@ -1383,8 +1374,6 @@ html.boot-pending body {
         0 0 8px rgb(0, 89, 255),
         0 0 22px rgb(79, 138, 249);
 }
-
-/* EACH CARD */
 
 .education-card {
     position: relative;
@@ -1436,8 +1425,6 @@ html.boot-pending body {
     font-weight: 700;
     letter-spacing: 2px;
 }
-
-/* CARD SURFACE */
 
 .education-card-inner {
     position: relative;
@@ -1619,8 +1606,6 @@ html.boot-pending body {
     transform: translate(3px, -3px);
 }
 
-/* FOOTER */
-
 .education-bottom {
     display: flex;
     justify-content: center;
@@ -1644,8 +1629,6 @@ html.boot-pending body {
     background: rgba(118, 244, 255, 0.4);
 }
 
-/* ANIMATIONS */
-
 @keyframes eduPulse {
     0%, 100% {
         opacity: 1;
@@ -1657,8 +1640,6 @@ html.boot-pending body {
         box-shadow: 0 0 2px var(--edu-accent);
     }
 }
-
-/* TABLET + MOBILE */
 
 @media (max-width: 768px) {
     .education-section {
@@ -1789,8 +1770,6 @@ html.boot-pending body {
     }
 }
 
-/* ACCESSIBILITY */
-
 @media (prefers-reduced-motion: reduce) {
     .education-section *,
     .education-section *::before,
@@ -1799,7 +1778,6 @@ html.boot-pending body {
         transition: none !important;
     }
 }
-
 
 .corousel-container {
   width: 90%;
@@ -1971,8 +1949,6 @@ body.menu-open .menu-backdrop {
   visibility: visible;
 }
 
-
-
 .services {
   top: -10%;
   position: relative;
@@ -1981,7 +1957,6 @@ body.menu-open .menu-backdrop {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-
   padding: 4rem 0.5rem;
   z-index: 1;
 }
@@ -2002,16 +1977,12 @@ body.menu-open .menu-backdrop {
       #000 100%
     ),
     rgba(0, 0, 0, 0.50);
-
   z-index: -1;
 }
 
 .services {
     text-align: center;
 }
-
-
-
 
 .services-header {
     text-align: center;
@@ -2035,7 +2006,7 @@ body.menu-open .menu-backdrop {
     );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-clip: text;    
+    background-clip: text;
     animation: textGlow 5s ease-in-out infinite;
     
     -webkit-mask-image: url("src/mask23.jpg");
@@ -2057,14 +2028,10 @@ body.menu-open .menu-backdrop {
 
 .services-header p {
     margin-top: 1.5rem;
-
     color: #a8a8b2;
     font-size: 1.15rem;
     line-height: 1.65;
 }
-
-
-
 
 .services-grid {
   width: 100%;
@@ -2075,9 +2042,6 @@ body.menu-open .menu-backdrop {
   padding: 0 10px;
   gap: 2.5rem;
 }
-
-
-
 
 .service-card {
   position: relative;
@@ -2096,8 +2060,6 @@ body.menu-open .menu-backdrop {
     transform 0.4s ease;
 }
 
-
-
 .service-card::before {
     content: "";
     position: absolute;
@@ -2113,13 +2075,9 @@ body.menu-open .menu-backdrop {
     z-index: 0;
 }
 
-
-
 .service-card:hover::before {
     opacity: 1;
 }
-
-
 
 .service-card > * {
     position: relative;
@@ -2150,8 +2108,6 @@ body.menu-open .menu-backdrop {
     --service-color: #ffae00;
 }
 
-
-
 .service-icon {
     width: 68px;
     height: 68px;
@@ -2178,9 +2134,6 @@ body.menu-open .menu-backdrop {
     color: #fff;
 }
 
-
-
-
 .service-card:hover .service-icon {
     transform: translateY(-3px);
 
@@ -2191,9 +2144,6 @@ body.menu-open .menu-backdrop {
             transparent
         );
 }
-
-
-
 
 .web-icon {
     border-color: #b54cff;
@@ -2225,11 +2175,6 @@ body.menu-open .menu-backdrop {
     box-shadow: 0 0 15px rgba(99, 140, 255, 0.15);
 }
 
-
-/* =========================
-   CARD TEXT
-========================= */
-
 .service-card h3 {
     margin: 0 0 1rem;
 
@@ -2255,7 +2200,6 @@ body.menu-open .menu-backdrop {
   line-height: 1.65;
   letter-spacing: 0.05em;
 }
-
 
 @media (max-width: 1100px) {
 
@@ -2557,7 +2501,6 @@ body.menu-open .menu-backdrop {
 
 @media (max-width: 550px) {
 
-
   .services {
     background-image: url("src/me2.png");
     background-size: cover;
@@ -2712,11 +2655,6 @@ body.menu-open .menu-backdrop {
   }
 }
 
-
-/* =========================
-   SKILL CARD
-========================= */
-
 .skill-card {
   margin-top: 10px;
   width: 100%;
@@ -2748,11 +2686,6 @@ body.menu-open .menu-backdrop {
   display: none !important;
 }
 
-
-/* =========================
-   HEADER
-========================= */
-
 .skill-header {
  display: flex;
  justify-content: space-between;
@@ -2775,11 +2708,6 @@ body.menu-open .menu-backdrop {
 
     font-family: 'Quicksand', sans-serif;
 }
-
-
-/* =========================
-   PROGRESS BAR
-========================= */
 
 .progress-bar {
   width: 100%;
@@ -2850,7 +2778,6 @@ body.menu-open .menu-backdrop {
   z-index: 2;
 }
 
-
 .section-label {
   display: inline-block;
   margin-bottom: 15px;
@@ -2860,7 +2787,6 @@ body.menu-open .menu-backdrop {
   font-weight: 700;
   letter-spacing: 3px;
 }
-
 
 .approach-heading h2 {
   margin: 0;
@@ -2908,11 +2834,6 @@ body.menu-open .menu-backdrop {
   line-height: 1.7;
 }
 
-
-/* =========================
-   CARDS CONTAINER
-========================= */
-
 .approach-container {
   position: relative;
   max-width: 1100px;
@@ -2922,11 +2843,6 @@ body.menu-open .menu-backdrop {
   gap: 15px;
   z-index: 2;
 }
-
-
-/* =========================
-   CARD
-========================= */
 
 .approach-card {
 
@@ -3013,7 +2929,6 @@ body.menu-open .menu-backdrop {
   letter-spacing: 1px;
 }
 
-
 .approach-top i {
   display: flex;
   align-items: center;
@@ -3026,7 +2941,6 @@ body.menu-open .menu-backdrop {
   font-size: 18px;
   transition: 0.4s ease;
 }
-
 
 .approach-card:hover .approach-top i {
   transform: rotate(-8deg) scale(1.1);
@@ -3042,7 +2956,6 @@ body.menu-open .menu-backdrop {
   font-size: 1.1rem;
   font-weight: 700;
 }
-
 
 .approach-card p {
   margin: 0;
@@ -3060,7 +2973,6 @@ body.menu-open .menu-backdrop {
   }
 
 }
-
 
 @media (max-width: 600px) {
 
@@ -3130,9 +3042,6 @@ body.menu-open .menu-backdrop {
     overflow: hidden;
 }
 
-
-/* Background glow */
-
 .contact-section::before {
     content: "";
     position: absolute;
@@ -3148,9 +3057,6 @@ body.menu-open .menu-backdrop {
 
     pointer-events: none;
 }
-
-
-/* Heading */
 
 .contact-heading {
     position: relative;
@@ -3203,9 +3109,6 @@ body.menu-open .menu-backdrop {
     color: #777;
 }
 
-
-/* Main container */
-
 .contact-container {
   position: relative;
   max-width: 1100px;
@@ -3216,17 +3119,9 @@ body.menu-open .menu-backdrop {
   z-index: 1;
 }
 
-
-/* =========================
-   LEFT SIDE
-========================= */
-
 .contact-info {
   padding-top: 5px;
 }
-
-
-/* Availability */
 
 .availability {
   display: inline-flex;
@@ -3250,9 +3145,6 @@ body.menu-open .menu-backdrop {
   box-shadow: 0 0 10px #00e6a3;
 }
 
-
-/* Heading */
-
 .contact-info h3 {
   margin-top: 25px;
   margin-bottom: 15px;
@@ -3266,9 +3158,6 @@ body.menu-open .menu-backdrop {
 .contact-info h3 span {
     color: #30a5ff;
 }
-
-
-/* Description */
 
 .contact-description {
   max-width: 430px;
@@ -3332,9 +3221,6 @@ body.menu-open .menu-backdrop {
   background: rgba(48, 148, 255, 0.035);
 }
 
-
-/* Icon */
-
 .contact-icon {
   width: 32px;
   height: 32px;
@@ -3346,9 +3232,6 @@ body.menu-open .menu-backdrop {
   color: #30bdff;
   font-size: 25px;
 }
-
-
-/* Text */
 
 .contact-item small {
   display: block;
@@ -3363,11 +3246,6 @@ body.menu-open .menu-backdrop {
   color: #ddd;
   font-size: 0.85rem;
 }
-
-
-/* =========================
-   FORM
-========================= */
 
 .contact-form-wrapper {
   position: relative;
@@ -3384,9 +3262,6 @@ body.menu-open .menu-backdrop {
       0 20px 70px rgba(0, 0, 0, 0.4);
 }
 
-
-/* Red/purple glow */
-
 .contact-form-wrapper::before {
   content: "";
   position: absolute;
@@ -3399,7 +3274,6 @@ body.menu-open .menu-backdrop {
   pointer-events: none;
 }
 
-
 .contact-form-wrapper h3 {
   position: relative;
   margin: 0 0 20px;
@@ -3408,17 +3282,11 @@ body.menu-open .menu-backdrop {
   font-family: "Raleway", sans-serif;
 }
 
-
-/* Form row */
-
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 15px;
 }
-
-
-/* Form group */
 
 .form-group {
     margin-bottom: 15px;
@@ -3432,9 +3300,6 @@ body.menu-open .menu-backdrop {
   font-weight: 600;
   letter-spacing: 0.5px;
 }
-
-
-/* Inputs */
 
 .form-group input,
 .form-group textarea {
@@ -3453,18 +3318,15 @@ body.menu-open .menu-backdrop {
     box-shadow 0.3s ease;
 }
 
-
 .form-group textarea {
   height: 100px;
   resize: none;
 }
 
-
 .form-group input::placeholder,
 .form-group textarea::placeholder {
     color: #555;
 }
-
 
 .form-group input:focus,
 .form-group textarea:focus {
@@ -3472,11 +3334,6 @@ body.menu-open .menu-backdrop {
   box-shadow:
         0 0 0 3px rgba(48, 162, 255, 0.05);
 }
-
-
-/* =========================
-   SEND BUTTON
-========================= */
 
 .send-btn {
   width: 100%;
@@ -3504,17 +3361,11 @@ body.menu-open .menu-backdrop {
     box-shadow 0.3s ease;
 }
 
-
 .send-btn:hover {
   transform: translateY(-2px);
   box-shadow:
         0 10px 30px rgba(48, 165, 255, 0.2);
 }
-
-
-/* =========================
-   FOOTER
-========================= */
 
 .footer {
   position: relative;
@@ -3522,9 +3373,6 @@ body.menu-open .menu-backdrop {
   border-top: 1px solid rgba(255, 255, 255, 0.03);
   overflow: hidden;
 }
-
-
-/* Top glow */
 
 .footer::before {
   content: "";
@@ -3543,7 +3391,6 @@ body.menu-open .menu-backdrop {
   filter: blur(20px);
   pointer-events: none;
 }
-
 
 .footer-container {
   position: relative;
@@ -3637,7 +3484,6 @@ body.menu-open .menu-backdrop {
   line-height: 1.7;
 }
 
-
 .footer-brand-image-stack {
   position: relative;
   width: 60%;
@@ -3679,14 +3525,11 @@ body.menu-open .menu-backdrop {
   }
 }
 
-/* Footer columns */
-
 .footer-column {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-
 
 .footer-column h3 {
   margin: 0 0 8px;
@@ -3694,7 +3537,6 @@ body.menu-open .menu-backdrop {
   font-size: 1.5rem;
   font-weight: 700;
 }
-
 
 .footer-column a,
 .footer-column p {
@@ -3706,17 +3548,13 @@ body.menu-open .menu-backdrop {
   transition: color 0.3s ease;
 }
 
-
 .footer-column a:hover {
   color: #308dff;
 }
 
-
 .footer-contact p {
   margin-top: 3px;
 }
-
-/* Footer bottom */
 
 .footer-bottom {
 
@@ -3729,11 +3567,6 @@ body.menu-open .menu-backdrop {
   font-size: 0.75rem;
   letter-spacing: 0.5px;
 }
-
-/* =========================
-   RESPONSIVE
-========================= */
-
 
 @media (max-width: 850px) {
 
@@ -3764,7 +3597,6 @@ body.menu-open .menu-backdrop {
         gap: 40px;
     }
 }
-
 
 @media (max-width: 550px) {
 
@@ -3811,8 +3643,6 @@ body.menu-open .menu-backdrop {
     }
 }
 
-
-
 @keyframes progressAnimation {
 
     from {
@@ -3825,8 +3655,6 @@ body.menu-open .menu-backdrop {
 
 }
 
-
-
 @media (max-width: 900px) {
 
     .skills-section {
@@ -3834,11 +3662,6 @@ body.menu-open .menu-backdrop {
     }
 
 }
-
-
-/* =========================
-   MOBILE
-========================= */
 
 @media (max-width: 600px) {
 
@@ -3887,7 +3710,6 @@ body.menu-open .menu-backdrop {
   }
 }
 
-
 @media (max-width: 480px) {
 
     .skill-subtitles {
@@ -3921,7 +3743,6 @@ body.menu-open .menu-backdrop {
     width: 100%;
     overflow-x: hidden;
   }
-
 
   .nav{
     background: rgba(0, 0, 0, 0.605);
