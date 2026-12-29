@@ -1,6 +1,6 @@
 
 const SNOW_CONFIG = {
-    enabled: true,
+    enabled: false,
     ambientSnowfall: true,
     clickBursts: true,
 
