@@ -3428,9 +3428,6 @@ body.menu-open .menu-backdrop {
   aspect-ratio: 1;
   flex: 0 0 auto;
   pointer-events: none;
-  filter:
-    drop-shadow(0 0 8px rgba(133, 208, 255, 0.18))
-    drop-shadow(0 0 18px rgba(82, 189, 255, 0.1));
 }
 
 .footer-tree::before {
